@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chiu14__ | 2008｜大學生</title>
+    <!-- 引入 Google Fonts: Inter 與 Noto Sans TC 搭配 JetBrains Mono 營造科技感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DFKai-SB"', '"BiauKai"', '"標楷體"', '"Kaiti TC"', '"STKaiti"', '"TW-Kai"', 'serif'],
+                        mono: ['"DFKai-SB"', '"BiauKai"', '"標楷體"', '"Kaiti TC"', '"STKaiti"', '"TW-Kai"', 'serif'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: '#06b6d4', // cyan-500
+                            hover: '#0891b2',   // cyan-600
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲軸與進場微動畫：全站套用跨平台標楷體 */
+        html, body, button, a, input, textarea, h1, h2, h3, p, span {
+            font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "TW-Kai", serif;
+        }
+        body {
+            letter-spacing: 0.03em;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+        
+        /* 背景科技網格 */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid {
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+
+        /* 滾動顯示動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 打字機游標 */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0b1120] dark:text-slate-100 transition-colors duration-300 bg-grid min-h-screen flex flex-col">
+
+    <!-- 裝飾性背景光暈 -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -left-40 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/75 dark:bg-[#0b1120]/75 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- 品牌 Logo -->
+            <a href="#" class="font-mono text-lg font-bold tracking-tight flex items-center gap-2 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 group-hover:scale-125 transition-transform"></span>
+                <span>chiu14__<span class="text-cyan-500">.</span></span>
+            </a>
+
+            <!-- 導覽連結 (桌面版) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">關於我</a>
+                <a href="#education" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">學歷背景</a>
+                <a href="#contact" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">聯絡方式</a>
+            </nav>
+
+            <!-- 右側功能按鈕 (深淺色切換 + 手機版選單) -->
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-all active:scale-95">
+                    <!-- 太陽圖示 (深色模式顯示) -->
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- 月亮圖示 (淺色模式顯示) -->
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- 手機版選單按鈕 -->
+                <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-md">
+            <nav class="flex flex-col px-5 py-4 space-y-3 text-sm font-medium">
+                <a href="#about" class="mobile-link py-2 text-slate-700 dark:text-slate-200 hover:text-cyan-500">關於我</a>
+                <a href="#education" class="mobile-link py-2 text-slate-700 dark:text-slate-200 hover:text-cyan-500">學歷背景</a>
+                <a href="#contact" class="mobile-link py-2 text-slate-700 dark:text-slate-200 hover:text-cyan-500">聯絡方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow">
+        <!-- Hero 視覺區 -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24 flex flex-col items-start">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800/60 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                2008｜大學生
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight mb-4">
+                <span class="text-slate-900 dark:text-white">chiu14__</span>
+            </h1>
+
+            <div class="text-lg sm:text-2xl font-mono text-indigo-600 dark:text-cyan-400 mb-6 min-h-[2rem] flex items-center">
+                <span id="typewriter-text"></span><span class="cursor-blink ml-0.5 font-normal text-slate-400">|</span>
+            </div>
+
+            <p class="max-w-2xl text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-10">
+                目前就讀於長榮大學資訊工程學系，對資訊科技、程式設計與網頁開發充滿熱忱的大學生。歡迎透過下方連結認識更多或與我交流。
+            </p>
+
+            <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 text-white font-medium shadow-lg shadow-cyan-500/20 transition-all active:scale-95">
+                    <span>快速聯絡</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+                <a href="#education" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 dark:hover:border-cyan-500 text-slate-700 dark:text-slate-200 font-medium transition-all active:scale-95">
+                    <span>查看學歷</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 關於我區塊 -->
+        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="font-mono text-cyan-500 text-sm font-semibold">01.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">關於我</h2>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-grow ml-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- 卡片 1：出生年份 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Birth Year</p>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">2008</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">出生年份</p>
+                </div>
+
+                <!-- 卡片 2：目前身分 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Status</p>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">大學生</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">目前就讀中</p>
+                </div>
+
+                <!-- 卡片 3：主修領域 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Major</p>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">CSIE</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">資訊工程學系</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 學歷背景時間軸 -->
+        <section id="education" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 reveal">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="font-mono text-cyan-500 text-sm font-semibold">02.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">學歷背景</h2>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-grow ml-2"></div>
+            </div>
+
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-10">
+                <!-- 大學 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-[#0b1120] group-hover:scale-125 transition-transform"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 group-hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800/60">
+                                University｜目前就讀
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                            Department of Computer Science & Information Engineering, Chang Jung Christian University
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">大學部</p>
+                    </div>
+                </div>
+
+                <!-- 高中 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-slate-50 dark:ring-[#0b1120] group-hover:scale-125 transition-transform"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 group-hover:border-indigo-500/50 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                                Senior High School
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                            Senior High School Division, Holy Savior High School
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">高中部</p>
+                    </div>
+                </div>
+
+                <!-- 國中 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-[#0b1120] group-hover:scale-125 transition-transform"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 group-hover:border-slate-400 dark:group-hover:border-slate-600 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                                Junior High School
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                            Junior High School Division, Holy Savior High School
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">國中部</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 聯絡方式區塊 -->
+        <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-24 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="font-mono text-cyan-500 text-sm font-semibold">03.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">聯絡方式</h2>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-grow ml-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Instagram 卡片 -->
+                <a href="https://www.instagram.com/chiu14__/" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 hover:border-pink-500/50 transition-all shadow-sm hover:shadow-md flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-pink-500/20 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase">Instagram</p>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-pink-500 transition-colors">@chiu14__</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊開啟新分頁</p>
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-pink-500 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+
+                <!-- Email 卡片 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-sm hover:shadow-md flex flex-col justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase">Email</p>
+                            <a href="mailto:n0970616056@gmail.com" class="block text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-cyan-500 transition-colors truncate">
+                                n0970616056@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <a href="mailto:n0970616056@gmail.com" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                            發送郵件
+                        </a>
+                        <button id="copy-email-btn" data-email="n0970616056@gmail.com" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>複製信箱</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p class="font-mono">© 2026 chiu14__ | 2008｜CSIE Student</p>
+    </footer>
+
+    <!-- 複製成功提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl flex items-center gap-2 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span>已複製信箱地址！</span>
+    </div>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 深色/淺色模式切換
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+
+            // 檢查先前儲存的主題偏好
+            if (localStorage.getItem('theme') === 'light') {
+                htmlElement.classList.remove('dark');
+            } else {
+                htmlElement.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // 2. 手機版選單切換
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. 動態打字機效果
+            const phrases = [
+                'Computer Science & Information Engineering',
+                '2008｜CSIE Student',
+                'Tech Enthusiast & Developer'
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typewriterEl = document.getElementById('typewriter-text');
+
+            function typeEffect() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 35 : 70;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    typeSpeed = 2200; // 完成一句後停留
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 400;
+                }
+
+                setTimeout(typeEffect, typeSpeed);
+            }
+            typeEffect();
+
+            // 4. 滾動顯示微動畫 (Intersection Observer)
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+
+            // 5. 一鍵複製信箱功能 (相容 iframe 與各種瀏覽器)
+            const copyBtn = document.getElementById('copy-email-btn');
+            const toast = document.getElementById('toast');
+            let toastTimer;
+
+            copyBtn.addEventListener('click', () => {
+                const email = copyBtn.getAttribute('data-email');
+                
+                // 使用 textarea + execCommand 確保在預覽環境也能成功複製
+                const tempInput = document.createElement('textarea');
+                tempInput.value = email;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    console.error('複製失敗:', err);
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            function showToast() {
+                clearTimeout(toastTimer);
+                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2500);
+            }
+        });
+    </script>
+</body>
+</html>
