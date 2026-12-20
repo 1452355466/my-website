@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chiu14__ — 2008｜大學生</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F4EF',
+                        ink: '#171614',
+                        muted: '#5C5852',
+                        hairline: '#D6D1C7',
+                        vermilion: '#9E2A2B',
+                    },
+                    fontFamily: {
+                        kai: ['"BiauKai"', '"DFKai-SB"', '"標楷體"', '"Kaiti TC"', '"STKaiti"', '"TW-Kai"', 'serif'],
+                        meta: ['"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Editorial base rules: zero shadows, archival paper palette, clean layout */
+        *, *::before, *::after {
+            box-shadow: none !important;
+        }
+
+        html, body {
+            background-color: #F6F4EF;
+            color: #171614;
+            font-family: "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", "STKaiti", "TW-Kai", serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Crisp 1px editorial hairline dividers */
+        .rule-t { border-top: 1px solid #D6D1C7; }
+        .rule-b { border-bottom: 1px solid #D6D1C7; }
+
+        /* Pure CSS underline hover transition in single accent color */
+        .editorial-link {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .editorial-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0%;
+            height: 1px;
+            background-color: #9E2A2B;
+            transition: width 0.25s ease;
+        }
+        .editorial-link:hover::after,
+        .editorial-link:focus-visible::after {
+            width: 100%;
+        }
+
+        .editorial-underline {
+            border-bottom: 1px solid #171614;
+            transition: border-color 0.25s ease, color 0.25s ease;
+        }
+        .editorial-underline:hover {
+            color: #9E2A2B;
+            border-bottom-color: #9E2A2B;
+        }
+
+        /* Minimalist vertical timeline rules & circular nodes */
+        .timeline-list {
+            position: relative;
+        }
+        .timeline-list::before {
+            content: '';
+            position: absolute;
+            top: 0.75rem;
+            bottom: 0.75rem;
+            left: 6px;
+            width: 1px;
+            background-color: #D6D1C7;
+        }
+        .timeline-node {
+            position: relative;
+            z-index: 1;
+            width: 13px;
+            height: 13px;
+            border-radius: 9999px;
+            background-color: #F6F4EF;
+            flex-shrink: 0;
+        }
+        .timeline-node-current {
+            border: 2px solid #9E2A2B;
+            background-color: #9E2A2B;
+            box-shadow: 0 0 0 3px #F6F4EF !important;
+        }
+        .timeline-node-past {
+            border: 1.5px solid #171614;
+            background-color: #F6F4EF;
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col selection:bg-vermilion selection:text-paper">
+
+    <!-- Masthead / Top Editorial Header -->
+    <header class="w-full rule-b bg-paper sticky top-0 z-40">
+        <div class="max-w-[1380px] mx-auto px-6 md:px-12 h-16 flex items-baseline justify-between pt-5">
+            <a href="#" class="font-kai text-lg tracking-wide text-ink hover:text-vermilion transition-colors">
+                chiu14__
+            </a>
+            <nav aria-label="主要導覽" class="flex items-baseline gap-7 md:gap-10 text-sm tracking-widest">
+                <a href="#education" class="editorial-link text-ink hover:text-vermilion transition-colors">學歷</a>
+                <a href="#contact" class="editorial-link text-ink hover:text-vermilion transition-colors">聯絡</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Cover / Hero Section (Asymmetric 3/9 Split) -->
+        <section class="max-w-[1380px] mx-auto px-6 md:px-12 pt-16 pb-20 md:pt-28 md:pb-32 rule-b">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-8 items-start">
+                <!-- Left margin index column -->
+                <div class="md:col-span-3 flex flex-col justify-between space-y-3 md:pt-4">
+                    <p class="font-meta text-[12px] tracking-[0.18em] text-vermilion uppercase">
+                        個人檔案
+                    </p>
+                    <p class="font-kai text-base text-muted tracking-wider">
+                        2008｜大學生
+                    </p>
+                </div>
+
+                <!-- Right off-center oversized display column -->
+                <div class="md:col-span-9">
+                    <h1 class="font-kai text-[clamp(3.6rem,11.5vw,9.5rem)] leading-[0.94] tracking-[-0.02em] text-ink">
+                        chiu14__
+                    </h1>
+
+                    <!-- YouTube Live Embed (Direct in-site player) -->
+                    <div class="mt-10 md:mt-14 w-full max-w-2xl">
+                        <div class="relative w-full aspect-video bg-ink overflow-hidden">
+                            <iframe
+                                class="absolute inset-0 w-full h-full border-0"
+                                src="https://www.youtube.com/embed/TZAL-VXZbGQ?autoplay=1&mute=1&playsinline=1&rel=0"
+                                title="YouTube Live"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mt-2.5">
+                            <p class="font-meta text-[11px] tracking-[0.12em] text-muted">
+                                LIVE / YOUTUBE（預設靜音自動播放，點擊即可開啟聲音）
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=TZAL-VXZbGQ" target="_blank" rel="noopener noreferrer" class="editorial-link font-meta text-[11px] tracking-[0.12em] text-ink hover:text-vermilion transition-colors">
+                                前往 YouTube 觀看 ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section (Minimalist Editorial Vertical Timeline) -->
+        <section id="education" class="max-w-[1380px] mx-auto px-6 md:px-12 py-20 md:py-28 rule-b">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-8 items-start">
+                <div class="md:col-span-4">
+                    <h2 class="font-kai text-[clamp(2.25rem,4.5vw,3.5rem)] leading-tight text-ink inline-block border-b-2 border-vermilion pb-1">
+                        學歷
+                    </h2>
+                    <p class="font-meta italic text-[13px] tracking-[0.06em] text-muted mt-3">
+                        Educational Background
+                    </p>
+                </div>
+
+                <div class="md:col-span-8 md:pt-2">
+                    <ol class="timeline-list space-y-12">
+                        <li class="flex items-start gap-6">
+                            <span class="timeline-node timeline-node-current mt-2" aria-hidden="true"></span>
+                            <div>
+                                <p class="font-kai text-xl md:text-2xl text-ink leading-snug">
+                                    長榮大學 / 資訊工程學系
+                                </p>
+                                <p class="font-meta text-[13px] tracking-[0.04em] text-muted mt-1.5">
+                                    Chang Jung Christian University · 大學
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-6">
+                            <span class="timeline-node timeline-node-past mt-2" aria-hidden="true"></span>
+                            <div>
+                                <p class="font-kai text-xl md:text-2xl text-ink leading-snug">
+                                    私立文興高級中學 / 高中部
+                                </p>
+                                <p class="font-meta text-[13px] tracking-[0.04em] text-muted mt-1.5">
+                                    Wen Hsing Catholic High School · 高中
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-6">
+                            <span class="timeline-node timeline-node-past mt-2" aria-hidden="true"></span>
+                            <div>
+                                <p class="font-kai text-xl md:text-2xl text-ink leading-snug">
+                                    私立文興高級中學 / 國中部
+                                </p>
+                                <p class="font-meta text-[13px] tracking-[0.04em] text-muted mt-1.5">
+                                    Wen Hsing Catholic High School · 國中
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Asymmetric Ledger) -->
+        <section id="contact" class="max-w-[1380px] mx-auto px-6 md:px-12 py-20 md:py-28">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-8 items-start">
+                <div class="md:col-span-5 space-y-5">
+                    <h2 class="font-kai text-[clamp(2.25rem,4.5vw,3.5rem)] leading-tight text-ink">
+                        聯絡
+                    </h2>
+                    <p class="font-kai text-base text-muted leading-relaxed max-w-sm">
+                        任何聯繫需求，歡迎直接透過以下管道聯絡。
+                    </p>
+                </div>
+
+                <div class="md:col-span-7">
+                    <!-- Instagram Row -->
+                    <div class="rule-t py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                        <span class="font-meta text-[12px] tracking-[0.14em] text-muted uppercase">Instagram</span>
+                        <a href="https://www.instagram.com/chiu14__/" target="_blank" rel="noopener noreferrer" class="editorial-link font-kai text-xl md:text-2xl text-ink hover:text-vermilion transition-colors">
+                            chiu14__ ↗
+                        </a>
+                    </div>
+
+                    <!-- Email Row -->
+                    <div class="rule-t rule-b py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+                        <span class="font-meta text-[12px] tracking-[0.14em] text-muted uppercase">Email</span>
+                        <div class="flex flex-col sm:items-end gap-2">
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=n0970616056@gmail.com" target="_blank" rel="noopener noreferrer" class="editorial-link font-meta text-lg md:text-xl text-ink hover:text-vermilion transition-colors break-all">
+                                n0970616056@gmail.com
+                            </a>
+                            <div class="flex items-center gap-4 text-[12px] tracking-[0.1em]">
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=n0970616056@gmail.com" target="_blank" rel="noopener noreferrer" class="editorial-underline text-ink">
+                                    開啟 Gmail ↗
+                                </a>
+                                <span class="text-hairline" aria-hidden="true">/</span>
+                                <button id="copy-email-btn" type="button" data-email="n0970616056@gmail.com" class="editorial-underline text-ink bg-transparent p-0 cursor-pointer">
+                                    複製信箱
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full rule-t bg-paper">
+        <div class="max-w-[1380px] mx-auto px-6 md:px-12 py-8 flex items-baseline justify-between text-sm text-muted">
+            <span class="font-kai text-ink">chiu14__</span>
+            <span class="font-kai tracking-wider">2008｜大學生</span>
+        </div>
+    </footer>
+
+    <!-- Minimal inline copy interaction -->
+    <script>
+        (function () {
+            const copyBtn = document.getElementById('copy-email-btn');
+            if (!copyBtn) return;
+
+            let resetTimer = null;
+
+            copyBtn.addEventListener('click', () => {
+                const email = copyBtn.getAttribute('data-email');
+                const textarea = document.createElement('textarea');
+                textarea.value = email;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                try {
+                    document.execCommand('copy');
+                    copyBtn.textContent = '已複製';
+                    copyBtn.style.color = '#9E2A2B';
+                    copyBtn.style.borderBottomColor = '#9E2A2B';
+
+                    clearTimeout(resetTimer);
+                    resetTimer = setTimeout(() => {
+                        copyBtn.textContent = '複製信箱';
+                        copyBtn.style.color = '';
+                        copyBtn.style.borderBottomColor = '';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
